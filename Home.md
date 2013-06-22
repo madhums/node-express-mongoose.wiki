@@ -2,7 +2,7 @@ This wiki describes the architecture of the node-express-mongoose boilerplate.
 
 ## server.js
 
-## Models
+## models
 
 Simply drop a mongoose model file in the `app/models/` directory and make sure the schema is defined
 
@@ -53,7 +53,7 @@ in app/models/user.js
       }
     })
 
-## Views
+## views
 
 The views are located in `app/views/` directory. The boilerplate uses `jade` as the templating system. If you want to use [ejs](http://github.com/visionmedia/ejs) (also use [ejs-locals](https://github.com/RandomEtc/ejs-locals/)) or any other templating system, rename the `.jade` files to `.ejs` or whatever extension the templating system provides.
 
@@ -77,11 +77,11 @@ For example
 
 If the request is coming from a mobile device then, the the app tries to look for a `index.mobile.jade`, if its there, it tries to render that, otherwise the `index.jade` is rendered.
 
-## Controllers
+## controllers
 
-## Mailers
+## mailers
 
-## Config
+## config
 
 1. express
 2. passport
@@ -89,5 +89,7 @@ If the request is coming from a mobile device then, the the app tries to look fo
 3. config environments and environment specific stuff
 
 ## Using middlewares
+
+## Using route middlewares
 
 ## Tests

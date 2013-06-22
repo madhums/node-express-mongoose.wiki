@@ -64,17 +64,29 @@ UserSchema.static({
 
 ## Views
 
-The views are located in `app/views/` directory. The boilerplate uses `jade` as the templating system. If you want to use [ejs](http://github.com/visionmedia/ejs) (also use [ejs-locals](https://github.com/RandomEtc/ejs-locals/)) or any other templating system, rename the `.jade` files to `.ejs` or whatever extension templating system requires.
+The views are located in `app/views/` directory. The boilerplate uses `jade` as the templating system. If you want to use [ejs](http://github.com/visionmedia/ejs) (also use [ejs-locals](https://github.com/RandomEtc/ejs-locals/)) or any other templating system, rename the `.jade` files to `.ejs` or whatever extension the templating system provides.
 
-The views folder defaultly contains
+The views folder contains
 
-1. `includes/` - which contains
-  a. `head.jade` - meta information, scripts, stylesheets
-  b. `header.jade` - contains the logo and the naviagation links
-  c. `foot.jade` - usually javascript
-  d. `footer.jade` - footer links
-2. `layouts/` - usually contains the page layouts.
+1. `includes/` - contains
+  * `head.jade` - meta information, scripts, stylesheets
+  * `header.jade` - contains the logo and the naviagation links
+  * `foot.jade` - usually javascript
+  * `footer.jade` - footer links
+2. `layouts/` - contains the layout files.
 3. 404 and 500
+
+We are using the [view-helpers](https://github.com/madhums/node-view-helpers) middleware, which provides some generic methods. If any request comes from a mobile device, then the app automatically tries to look for a `.mobile.jade` file and renders it.
+
+For example
+
+```js
+res.render('home/index', {
+  title: 'Welcome to our app'
+})
+```
+
+If the request is coming from a mobile device then, the the app tries to look for a `index.mobile.jade`, if its there, it tries to render that, otherwise the `index.jade` is rendered.
 
 ## Controllers
 
@@ -82,9 +94,10 @@ The views folder defaultly contains
 
 ## Config
 
-1. Passport
-2. Express
-3. Config environments and environment specific stuff
+1. express
+2. passport
+3. routes
+3. config environments and environment specific stuff
 
 ## Using middlewares
 

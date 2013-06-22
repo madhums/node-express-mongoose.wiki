@@ -1,0 +1,1 @@
+Welcome to the node-express-mongoose wiki!

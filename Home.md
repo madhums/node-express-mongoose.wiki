@@ -7,7 +7,7 @@ This wiki describes the architecture of the node-express-mongoose boilerplate.
 * [routes](#routes)
 * [express config](#express-config)
 * [passport config](#passport-config)
-* [config environments and environment specific stuff](#environments)
+* [environment config](#environments)
 * [using middlewares](#app-middlewares)
 * [using route middlewares](#route-middlewares)
 * [mailers](#mailers)
@@ -184,7 +184,7 @@ Its always better to follow conventions. For CRUD stuff, I usually name the cont
 ## passport config
 
 <a name="environments" />
-## config environments and environment specific stuff
+## environment config
 
 <a name="app-middlewares" />
 ## using middlewares

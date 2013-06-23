@@ -23,20 +23,24 @@ This is the main file which gets executed when you run `npm start`. It bootstrap
 
 Simply drop a mongoose model file in the `app/models/` directory, make sure the schema is defined
 
-    var mongoose = require('mongoose')
-    var Schema = mongoose.Schema
+```js
+var mongoose = require('mongoose')
+var Schema = mongoose.Schema
 
-    var UserSchema = new Schema({
-      name: { type: String, default: '' },
-      email: { type: String, default: '' },
-      hashed_password: { type: String, default: '' },
-      salt: { type: String, default: '' }
-    })
+var UserSchema = new Schema({
+  name: { type: String, default: '' },
+  email: { type: String, default: '' },
+  hashed_password: { type: String, default: '' },
+  salt: { type: String, default: '' }
+})
+```
 
 and is exposed using
 
-    // after schema declaration
-    mongoose.model('User', UserSchema)
+```js
+// after schema declaration
+mongoose.model('User', UserSchema)
+```
 
 As you can see in the [user model](https://github.com/madhums/node-express-mongoose/blob/master/app/models/user.js) file, we are using [mongoose-user](https://github.com/madhums/mongoose-user) plugin - which does the validations and provides some generic statics like `.list()` and `.load()`.
 
@@ -44,31 +48,33 @@ Further down, you can use these list and load methods to write your own statics.
 
 somewhere in your admin or controller
 
-    User.deleted(function (err, users) {
-      // do your stuff
-      // `users` is an array of deleted users
-    })
+```js
+User.deleted(function (err, users) {
+  // do your stuff
+  // `users` is an array of deleted users
+})
+```
 
 in app/models/user.js, you define your static like this
 
-    UserSchema.static({
+```js
+UserSchema.static({
 
-      /**
-       * Lists all the deleted users
-       */
+  // Lists all the deleted users
 
-      deleted: function (cb) {
-        this.list({
-          criteria: { deleted: true },
-          sort: { name: 'desc' }
-          limit: 20,
-          populate: [{
-            path: 'company', select: 'name', match: { deleted: false }
-          }],
-          select: 'name email'
-        }, cb)
-      }
-    })
+  deleted: function (cb) {
+    this.list({
+      criteria: { deleted: true },
+      sort: { name: 'desc' }
+      limit: 20,
+      populate: [{
+        path: 'company', select: 'name', match: { deleted: false }
+      }],
+      select: 'name email'
+    }, cb)
+  }
+})
+```
 
 <a name="views" />
 ## views
@@ -89,9 +95,11 @@ We are using the [view-helpers](https://github.com/madhums/node-view-helpers) mi
 
 For example
 
-    res.render('home/index', {
-      title: 'Welcome to our app'
-    })
+```js
+res.render('home/index', {
+  title: 'Welcome to our app'
+})
+```
 
 If the request is coming from a mobile device then, the the app tries to look for a `index.mobile.jade`, if its there, it tries to render that, otherwise the `index.jade` is rendered.
 
@@ -100,82 +108,88 @@ If the request is coming from a mobile device then, the the app tries to look fo
 
 Controllers are in the `app/controllers/` directory. A simple controller method
 
-    exports.index = function (req, res) {
-      Post.list({}, function (err, posts) {
-        res.render('posts', {
-          title: 'List of posts',
-          posts: posts
-        })
-      })
-    }
+```js
+exports.index = function (req, res) {
+  Post.list({}, function (err, posts) {
+    res.render('posts', {
+      title: 'List of posts',
+      posts: posts
+    })
+  })
+}
+```
 
 Its always better to follow conventions. For CRUD stuff, I usually name the controller methods like
 
-    // load a post
-    exports.load = function (req, res, next, id) {
-      // set req.post
-      next()
-    }
+```js
+// load a post
+exports.load = function (req, res, next, id) {
+  // set req.post
+  next()
+}
 
-    // list posts
-    // GET /posts
-    exports.index = function (req, res) {
-      // render posts/index
-    }
+// list posts
+// GET /posts
+exports.index = function (req, res) {
+  // render posts/index
+}
 
-    // new post
-    // GET /posts/new
-    exports.new = function (req, res) {
-      // render posts/new
-    }
+// new post
+// GET /posts/new
+exports.new = function (req, res) {
+  // render posts/new
+}
 
-    // create post
-    // POST /posts
-    exports.create = function (req, res) {
-      // render posts/new if err
-      // redirect to posts/:id if created
-    }
+// create post
+// POST /posts
+exports.create = function (req, res) {
+  // render posts/new if err
+  // redirect to posts/:id if created
+}
 
-    // show post
-    // GET /posts/:id
-    exports.show = function (req, res) {
-      // render posts/show
-    }
+// show post
+// GET /posts/:id
+exports.show = function (req, res) {
+  // render posts/show
+}
 
-    // edit post
-    // GET /posts/:id/edit
-    exports.edit = function (req, res) {
-      // render posts/edit
-    }
+// edit post
+// GET /posts/:id/edit
+exports.edit = function (req, res) {
+  // render posts/edit
+}
 
-    // update post
-    // PUT /posts/:id
-    exports.update = function (req, res) {
-      // render posts/edit if err
-      // redirect to /posts/:id if updated
-    }
+// update post
+// PUT /posts/:id
+exports.update = function (req, res) {
+  // render posts/edit if err
+  // redirect to /posts/:id if updated
+}
 
-    // delete post
-    // DEL /posts/:id
-    exports.destroy = function (req, res) {
-      // redirect to /posts
-    }
+// delete post
+// DEL /posts/:id
+exports.destroy = function (req, res) {
+  // redirect to /posts
+}
+```
 
 <a name="routes" />
 ## routes
 
-    // since NODE_PATH=./app/controllers is set, you don't have to use the
-    // whole path
-    var posts = require('posts')
+```js
+// since NODE_PATH=./app/controllers is set, you don't have to use the
+// whole path
+var posts = require('posts')
 
-    // posts crud routes
-    app.get('/posts', posts.index)
-    app.get('/posts/new', posts.new)
-    app.post('/posts', posts.create)
-    app.get('/posts/:id', posts.show)
-    app.get('/posts/:id/edit', posts.edit)
-    app.put('/posts/:id', posts.update)
-    app.del('/posts/:id', posts.destroy)
+// posts crud routes
+app.get('/posts', posts.index)
+app.get('/posts/new', posts.new)
+app.post('/posts', posts.create)
+app.get('/posts/:id', posts.show)
+app.get('/posts/:id/edit', posts.edit)
+app.put('/posts/:id', posts.update)
+app.del('/posts/:id', posts.destroy)
+```
 
 <a name="express-config" />
 ## express config

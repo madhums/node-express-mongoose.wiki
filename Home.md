@@ -1,17 +1,19 @@
 This wiki describes the architecture of the node-express-mongoose boilerplate.
 
 * [server.js](#serverjs)
-* [models](#models)
-* [views](#views)
-* [controllers](#controllers)
-* [routes](#routes)
-* [express config](#express-config)
-* [passport config](#passport-config)
-* [environment config](#environments)
-* [using middlewares](#app-middlewares)
-* [using route middlewares](#route-middlewares)
-* [mailers](#mailers)
-* [tests](#tests)
+* app
+  * [models](#models)
+  * [views](#views)
+  * [controllers](#controllers)
+  * mailers
+* config
+  * [routes](#routes)
+  * express
+  * passport
+  * environment
+  * using middlewares
+  * using route middlewares
+* tests
 
 <a name="serverjs" />
 ## server.js

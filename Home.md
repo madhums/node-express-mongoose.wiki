@@ -7,16 +7,18 @@ This wiki describes the architecture of the node-express-mongoose boilerplate.
 * [routes](#routes)
 * [express config](#express-config)
 * [passport config](#passport-config)
-* [config environments and environment specific stuff]()
-* [using middlewares](#using-middlewares)
-* [using route middlewares](#using-route-middlewares)
+* [config environments and environment specific stuff](#environments)
+* [using middlewares](#app-middlewares)
+* [using route middlewares](#route-middlewares)
 * [mailers](#mailers)
 * [tests](#tests)
 
+<a name="serverjs" />
 ## server.js
 
 This is the main file which gets executed when you run `npm start`. It bootstraps models, configurations and routes.
 
+<a name="models" />
 ## models
 
 Simply drop a mongoose model file in the `app/models/` directory, make sure the schema is defined
@@ -68,6 +70,7 @@ in app/models/user.js, you define your static like this
       }
     })
 
+<a name="views" />
 ## views
 
 The views are located in `app/views/` directory. The boilerplate uses `jade` as the templating system. If you want to use [ejs](http://github.com/visionmedia/ejs) (also use [ejs-locals](https://github.com/RandomEtc/ejs-locals/)) or any other templating system, rename the `.jade` files to `.ejs` or whatever extension the templating system provides.
@@ -92,6 +95,7 @@ For example
 
 If the request is coming from a mobile device then, the the app tries to look for a `index.mobile.jade`, if its there, it tries to render that, otherwise the `index.jade` is rendered.
 
+<a name="controllers" />
 ## controllers
 
 Controllers are in the `app/controllers/` directory. A simple controller method
@@ -157,6 +161,7 @@ Its always better to follow conventions. For CRUD stuff, I usually name the cont
       // redirect to /posts
     }
 
+<a name="routes" />
 ## routes
 
     // since NODE_PATH=./app/controllers is set, you don't have to use the
@@ -172,16 +177,23 @@ Its always better to follow conventions. For CRUD stuff, I usually name the cont
     app.put('/posts/:id', posts.update)
     app.del('/posts/:id', posts.destroy)
 
+<a name="express-config" />
 ## express config
 
+<a name="passport-config" />
 ## passport config
 
+<a name="environments" />
 ## config environments and environment specific stuff
 
+<a name="app-middlewares" />
 ## using middlewares
 
+<a name="route-middlewares" />
 ## using route middlewares
 
+<a name="mailers" />
 ## mailers
 
+<a name="tests" />
 ## tests

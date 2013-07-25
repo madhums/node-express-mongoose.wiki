@@ -1,4 +1,4 @@
-This wiki describes the architecture of the node-express-mongoose boilerplate.
+This wiki describes the architecture of the [node-express-mongoose](https://github.com/madhums/node-express-mongoose) boilerplate.
 
 * [server.js](#serverjs)
 * app

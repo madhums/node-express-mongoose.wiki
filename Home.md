@@ -14,6 +14,7 @@ This wiki describes the architecture of the [node-express-mongoose](https://gith
   * using middlewares
   * using route middlewares
 * tests
+* [Applications built using this approach](https://github.com/madhums/node-express-mongoose/wiki/Apps-built-using-this-approach)
 
 <a name="serverjs" />
 ## server.js

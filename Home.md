@@ -68,7 +68,7 @@ UserSchema.static({
   deleted: function (cb) {
     this.list({
       criteria: { deleted: true },
-      sort: { name: 'desc' }
+      sort: { name: 'desc' },
       limit: 20,
       populate: [{
         path: 'company', select: 'name', match: { deleted: false }

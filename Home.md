@@ -104,7 +104,7 @@ res.render('home/index', {
 })
 ```
 
-If the request is coming from a mobile device then, the the app tries to look for a `index.mobile.jade`, if its there, it tries to render that, otherwise the `index.jade` is rendered.
+If the request is coming from a mobile device then, the the app tries to look for a `index.mobile.html`, if its there, it tries to render that, otherwise the `index.html` is rendered.
 
 <a name="controllers" />
 ## controllers

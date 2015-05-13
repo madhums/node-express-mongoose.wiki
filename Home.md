@@ -82,19 +82,19 @@ UserSchema.static({
 <a name="views" />
 ## views
 
-The views are located in `app/views/` directory. The boilerplate uses `jade` as the templating system. If you want to use [ejs](http://github.com/visionmedia/ejs) (also use [ejs-locals](https://github.com/RandomEtc/ejs-locals/)) or any other templating system, rename the `.jade` files to `.ejs` or whatever extension the templating system provides.
+The views are located in `app/views/` directory. The boilerplate uses `swig` as the templating system. If you want to use [ejs](http://github.com/visionmedia/ejs) (also use [ejs-locals](https://github.com/RandomEtc/ejs-locals/)) or any other templating system, rename the `.html` files to `.ejs` or whatever extension the templating system provides.
 
 The views directory contains
 
 1. `includes/` - contains
-  * `head.jade` - meta information, scripts, stylesheets
-  * `header.jade` - contains the logo and the naviagation links
-  * `foot.jade` - usually javascript
-  * `footer.jade` - footer links
+  * `head.html` - meta information, scripts, stylesheets
+  * `header.html` - contains the logo and the naviagation links
+  * `foot.html` - usually javascript
+  * `footer.html` - footer links
 2. `layouts/` - contains the layout files.
 3. 404 and 500
 
-We are using the [view-helpers](https://github.com/madhums/node-view-helpers) middleware, which provides some generic methods. If any request comes from a mobile device, then the app automatically tries to look for a `.mobile.jade` file and renders it.
+We are using the [view-helpers](https://github.com/madhums/node-view-helpers) middleware, which provides some generic methods. If any request comes from a mobile device, then the app automatically tries to look for a `.mobile.html` file and renders it.
 
 For example
 

@@ -88,7 +88,7 @@ The views directory contains
 
 1. `includes/` - contains
   * `head.html` - meta information, scripts, stylesheets
-  * `header.html` - contains the logo and the naviagation links
+  * `header.html` - contains the logo and the navigation links
   * `foot.html` - usually javascript
   * `footer.html` - footer links
 2. `layouts/` - contains the layout files.

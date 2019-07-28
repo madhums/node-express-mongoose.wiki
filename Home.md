@@ -17,11 +17,13 @@ This wiki describes the architecture of the [node-express-mongoose](https://gith
 * [Applications built using this approach](https://github.com/madhums/node-express-mongoose/wiki/Apps-built-using-this-approach)
 
 <a name="serverjs" />
+
 ## server.js
 
 This is the main file which gets executed when you run `npm start`. It bootstraps models, configurations and routes.
 
 <a name="models" />
+
 ## models
 
 Simply drop a mongoose model file in the `app/models/` directory, make sure the schema is defined
@@ -80,6 +82,7 @@ UserSchema.static({
 ```
 
 <a name="views" />
+
 ## views
 
 The views are located in `app/views/` directory. The boilerplate uses `swig` as the templating system. If you want to use [ejs](http://github.com/visionmedia/ejs) (also use [ejs-locals](https://github.com/RandomEtc/ejs-locals/)) or any other templating system, rename the `.html` files to `.ejs` or whatever extension the templating system provides.
@@ -107,6 +110,7 @@ res.render('home/index', {
 If the request is coming from a mobile device then, the the app tries to look for a `index.mobile.html`, if its there, it tries to render that, otherwise the `index.html` is rendered.
 
 <a name="controllers" />
+
 ## controllers
 
 Controllers are in the `app/controllers/` directory. A simple controller method
@@ -177,6 +181,7 @@ exports.destroy = function (req, res) {
 ```
 
 <a name="routes" />
+
 ## routes
 
 ```js
@@ -195,22 +200,29 @@ app.del('/posts/:id', posts.destroy)
 ```
 
 <a name="express-config" />
+
 ## express config
 
 <a name="passport-config" />
+
 ## passport config
 
 <a name="environments" />
+
 ## environment config
 
 <a name="app-middlewares" />
+
 ## using middlewares
 
 <a name="route-middlewares" />
+
 ## using route middlewares
 
 <a name="mailers" />
+
 ## mailers
 
 <a name="tests" />
+
 ## tests
